@@ -1,0 +1,346 @@
+*{
+  margin:0;
+  padding:0;
+  box-sizing: border-box;
+}
+body{
+  display: flex;
+  align-items: center;
+  justify-content: center;    
+  /* background-image: linear-gradient(purple,rgb(238, 48, 238)); */
+  background-color: #3aaccb;
+  min-height: 100vh;
+  width: 100%;
+}
+
+.container {
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  min-height: 400px;
+  width: 400px;
+  background-color: white;
+  border-radius: 15px;
+  /* box-shadow: 2px 2px 10px 1px rgb(102, 3, 102); */
+  box-shadow: 2px 2px 10px 1px #333;  
+  overflow: hidden;
+  padding: 10px;
+  position: relative;
+}
+.heading-txt{
+  color:white;
+  /* color:#276272; */
+  font-size: 30px;
+  font-weight: bold;
+  margin: 10px;
+  text-align: center;  
+  text-transform: uppercase;
+}
+.question{
+  margin:8px;
+  box-shadow: 0px 0px 10px 1px #a2a3a3;
+  border-radius: 5px;
+  padding:5px;
+  font-size: large;
+  font-weight: 600;
+  font-family: 'Times New Roman', Times, serif;
+  min-width: 100%;
+  min-height: 90px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+#question-number{
+  margin-right: 5px;
+}
+.option-container{
+  display: flex;
+  flex-direction: column;
+  margin:6px 4px;    
+  width: 100%;
+  padding: 10px;
+}
+/* .option-container input{
+  visibility: hidden;    
+} */
+.option-btn{
+  box-shadow: 0px 0px 4px 1px rgb(128, 123, 123);
+  padding: 5px;
+  border-radius: 3px;
+  border:none;
+  outline: none;
+  transition: 0.3s;
+  margin: 5px;
+  min-height: 30px;
+  background-color: white;
+}
+
+.checked{
+  background-color: rgb(179, 83, 179);
+  color:white;
+  box-shadow: 3px 3px 4px 1px rgb(78, 69, 78);
+}
+.option-btn:hover{
+  background-color: rgb(212, 118, 212);
+  color:white;
+}
+#next-button{
+  padding:10px;
+  border:none;
+  background-color: purple;
+  background-color: #276272;
+  color:white;
+  border-radius: 5px;
+  box-shadow: 3px 3px 2px 1px rgb(127, 109, 109);
+  font-size: larger;
+  font-weight: bold;
+  font-family:Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+  transition: 0.2s;
+  width:100px;
+  position: absolute;
+  bottom: 15px;
+}
+#next-button:active{
+  box-shadow:none;    
+}
+.show-score{
+  position: absolute;
+  top:30%;
+  font-size: 40px;
+  text-align: center;  
+}
+
+/* Quiz option buttons */
+.option-btn {
+  display: block;
+  width: 100%;
+  margin: 8px 0;
+  padding: 12px 18px;
+  border: 2px solid #4cafef;
+  border-radius: 8px;
+  background-color: #fff;
+  color: #333;
+  font-size: 16px;
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+/* Hover effect */
+.option-btn:hover {
+  background-color: #e6f4ff;
+  border-color: #2196f3;
+}
+
+/* Selected option */
+.option-btn.checked {
+  background-color: #2196f3;
+  color: #fff;
+  border-color: #1976d2;
+}
+
+/* Next & Restart buttons */
+#next-button,
+.restart-btn {
+  display: inline-block;
+  margin-top: 16px;
+  padding: 12px 24px;
+  border: none;
+  border-radius: 8px;
+  background-color: #4caf50;
+  color: white;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+#next-button:hover,
+.restart-btn:hover {
+  background-color: #45a049;
+}
+
+
+/* Center restart button inside container */
+.restart-btn {
+  display: block;          /* makes it take full row */
+  margin: 20px auto;       /* auto left/right centers it */
+  padding: 12px 24px;
+  border: none;
+  border-radius: 8px;
+  background-color: #4caf50;
+  color: white;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.restart-btn:hover {
+  background-color: #45a049;
+}
+
+
+
+.topics {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.topics button {
+  padding: 12px 18px;
+  border: none;
+  border-radius: 6px;
+  font-size: 16px;
+  font-weight: 600;
+  background: #2196f3;
+  color: white;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.topics button:hover {
+  background: #1976d2;
+}
+
+.celebration {
+  font-size: 60px;          /* make emoji big */
+  text-align: center;
+  margin: 20px 0;
+  display: inline-block;
+  animation: pop 0.8s ease-in-out infinite alternate;
+}
+
+@keyframes pop {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.4);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.motivation {
+  font-size: 18px;
+  font-weight: 500;
+  margin: 15px 0;
+  text-align: center;
+  color: #444;
+}
+
+.topic-btn {
+  display: block;
+  margin: 15px auto;
+  padding: 12px 24px;
+  border: none;
+  border-radius: 8px;
+  background-color: #2196f3;
+  color: white;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.topic-btn:hover {
+  background-color: #1976d2;
+}
+
+
+
+/* Container */
+.container {
+  max-width: 600px;
+  margin: 40px auto;
+  text-align: center;
+  padding: 20px;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0px 4px 12px rgba(0,0,0,0.1);
+}
+
+/* Headings */
+.container h2 {
+  font-size: 24px;
+  margin-bottom: 20px;
+  color: #333;
+}
+
+/* Topics & Levels layout */
+.topics, .levels {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  margin-top: 20px;
+}
+
+/* Buttons (Topic & Level selection) */
+.topics button, 
+.levels button {
+  padding: 12px 18px;
+  font-size: 18px;
+  font-weight: 500;
+  color: #fff;
+  background: linear-gradient(135deg, #4CAF50, #2E7D32);
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.topics button:hover, 
+.levels button:hover {
+  background: linear-gradient(135deg, #66BB6A, #388E3C);
+  transform: scale(1.05);
+}
+
+/* Restart & Choose Topic buttons */
+.restart-btn, .topic-btn {
+  padding: 12px 20px;
+  margin: 10px;
+  font-size: 16px;
+  font-weight: 500;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.restart-btn {
+  background: #2196F3;
+  color: white;
+}
+
+.restart-btn:hover {
+  background: #1976D2;
+}
+
+.topic-btn {
+  background: #FF9800;
+  color: white;
+}
+
+.topic-btn:hover {
+  background: #F57C00;
+}
+
+/* Motivational message */
+.motivation {
+  font-size: 18px;
+  font-weight: 500;
+  margin: 15px 0;
+  color: #444;
+}
+
+/* Celebration icon */
+.celebration {
+  font-size: 40px;
+  margin-bottom: 15px;
+}
+
